@@ -572,3 +572,11 @@ html.js [data-anim="settle"].in{opacity:1;letter-spacing:-.015em;filter:none}
   .dmeta{font-size:9.5px;letter-spacing:.14em;gap:8px}
   .dacts{gap:10px}
 }
+/* pass 6: more air between cards, icons a touch clearer */
+.deck-cards{gap:clamp(18px,2.2vw,30px)}
+.dico{opacity:.68}
+.dico svg{width:15px;height:15px}
+@media(max-width:700px){
+  .deck-cards{gap:18px}
+  .dico svg{width:16px;height:16px}
+}
