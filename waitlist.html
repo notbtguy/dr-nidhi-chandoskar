@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waitlist - Beyond MBBS</title>
+<meta name="description" content="A place to say what you can't say in college. Join the Beyond MBBS community waitlist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%234F070C'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23FBEFD7' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="on-paper waitlist"><div class="wrap"><nav class="nav"><a class="mark" href="index.html">Beyond MBBS</a><a class="lk" href="episodes.html">Episodes</a><a class="lk" href="waitlist.html" aria-current="page">Waitlist</a><a class="lk" href="not-okay.html">Not okay</a><a class="lk" href="careers-guide.html">Free guide</a></nav></div>
+<main class="wrap" style="padding-top:clamp(34px,5vw,64px)">
+<div class="calm">
+  <h1 style="font-size:clamp(34px,6.2vw,72px);max-width:20ch">a place to say what you can&rsquo;t say in college</h1>
+  <p style="margin-top:24px;max-width:46ch">We&rsquo;re building a space for med students, interns and doctors to talk openly.</p>
+</div>
+
+<form class="form" id="waitlist" novalidate>
+  <div class="field">
+    <label for="name">name or nickname</label>
+    <input id="name" name="name" type="text" autocomplete="name" required>
+  </div>
+  <div class="field">
+    <label for="email">email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+  </div>
+  <div class="field">
+    <label for="year">year, or what you do</label>
+    <input id="year" name="year" type="text" placeholder="2nd year MBBS, intern, resident...">
+  </div>
+  <div class="field">
+    <label for="talk">what you&rsquo;d want to talk about<span class="opt">optional</span></label>
+    <textarea id="talk" name="talk" rows="2"></textarea>
+  </div>
+  <div class="field">
+    <label id="where-label">where should we make it</label>
+    <div class="opts" role="radiogroup" aria-labelledby="where-label">
+      <label><input type="radio" name="where" value="WhatsApp" checked><span class="dot"></span>whatsapp</label>
+      <label><input type="radio" name="where" value="Telegram"><span class="dot"></span>telegram</label>
+      <label><input type="radio" name="where" value="Discord"><span class="dot"></span>discord</label>
+      <label><input type="radio" name="where" value="Reddit"><span class="dot"></span>reddit</label>
+    </div>
+  </div>
+  <p class="small">We&rsquo;ll only use this to contact you about the community.</p>
+  <p><button class="btn" type="submit" style="margin-top:18px">count me in <svg class="ar" viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5.2C6 4.4 12 5.6 18.5 4.6" fill="none" stroke="#F5B000" stroke-width="1.6" stroke-linecap="round"/><path d="M18.6 1.4 24.6 4.9 18.2 8.2" fill="none" stroke="#F5B000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
+  <p class="small" id="err" hidden style="color:#8a1a12">add your name and email first.</p>
+</form>
+
+<div class="done" id="done">
+  <h2>you&rsquo;re in</h2>
+  <p class="hand">we&rsquo;ll message you when the space opens.</p>
+  <p><a class="ul" href="index.html">back to the podcast</a></p>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="mark">Beyond MBBS</div>
+<div class="links">
+<a class="ul" href="https://www.instagram.com/beyondmbbs_podcast" target="_blank" rel="noopener">Instagram</a>
+<a class="ul" href="https://www.youtube.com/@nidhichandoskar007" target="_blank" rel="noopener">YouTube</a>
+<a class="ul" href="mailto:nbnbest@gmail.com">Email</a>
+</div>
+<p class="note">a bt production</p>
+</div></footer>
+
+<script>
+var FORM_ENDPOINT = "";
+(function(){
+  var f=document.getElementById('waitlist'), done=document.getElementById('done'), err=document.getElementById('err');
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name=f.name.value.trim(), email=f.email.value.trim();
+    if(!name || !email || email.indexOf('@')<0){ err.hidden=false; return; }
+    err.hidden=true;
+    var data={name:name, email:email, year:f.year.value.trim(),
+              talk:f.talk.value.trim(), where:(f.querySelector('input[name=where]:checked')||{}).value||''};
+    var finish=function(){ f.style.display='none'; done.style.display='block'; window.scrollTo(0,0); };
+    if(!FORM_ENDPOINT){ finish(); return; }
+    fetch(FORM_ENDPOINT, {method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)})
+      .then(finish, finish);
+  });
+})();
+</script>
+</body></html>
