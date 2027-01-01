@@ -168,6 +168,8 @@
     setTimeout(reveal, 250);
     setTimeout(reveal, 900);
     setTimeout(reveal, 2200);
+    // failsafe: nothing may stay invisible, whatever the browser does
+    setTimeout(function(){ els.forEach(function(e){ e.classList.add('in'); }); }, 4000);
   }
   var pimgs = [].slice.call(document.querySelectorAll('[data-anim="parallax"] img'));
   if(!reduce && pimgs.length){
