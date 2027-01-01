@@ -544,3 +544,8 @@ html.js [data-anim="settle"].in{opacity:1;letter-spacing:-.015em;filter:none}
   .dcard+.dcard{margin-top:0}
   .dcard{box-shadow:0 12px 22px -12px rgba(26,2,4,.8), 0 2px 6px -3px rgba(26,2,4,.3)}
 }
+/* pass 4: wider sticky step so each stacked card keeps a visible lip above the next */
+.dcard{top:calc(74px + var(--i) * 30px);box-shadow:0 22px 40px -20px rgba(26,2,4,.85), 0 4px 10px -5px rgba(26,2,4,.4)}
+@media(max-width:700px){
+  .dcard{top:calc(54px + var(--i) * 20px)}
+}
