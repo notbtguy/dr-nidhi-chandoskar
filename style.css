@@ -523,3 +523,12 @@ html.js [data-anim="settle"].in{opacity:1;letter-spacing:-.015em;filter:none}
   .bpanel{width:min(78vw,320px)}
   .branfoot{padding-bottom:clamp(40px,10vw,64px)}
 }
+/* pass 2 refinements: deck scale, waitlist ribbon clearance */
+.deck-cards{max-width:min(100%,940px)}
+.seg-wait{padding-top:clamp(22px,3.4vw,46px);padding-bottom:0}
+.tick-word{font-size:clamp(16px,2.1vw,30px);opacity:.72}
+.waitinner{padding-top:clamp(34px,5vw,72px)}
+@media (max-width:700px){
+  .deck-cards{max-width:100%}
+  .seg-wait{padding-top:clamp(18px,4vw,28px)}
+}
