@@ -378,3 +378,23 @@ body{font-size:clamp(17px,1.42vw,22px);line-height:1.42}
   .ep-th{max-width:100%}
   .ep h3{font-size:clamp(22px,6.4vw,30px)}
 }
+/* scroll-driven card deck: overlapping episode cards that slide over each other */
+.deck{margin:clamp(24px,4vw,64px) 0 0;padding:0 0 clamp(40px,6vw,90px)}
+.deck-kicker{max-width:min(100%,1040px);margin:0 auto clamp(12px,2vw,20px);padding:0 var(--gut);font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);opacity:.55}
+.deck-cards{max-width:min(100%,1040px);margin:0 auto;padding:0 var(--gut);display:grid;gap:clamp(10px,1.4vw,20px)}
+.dcard{position:sticky;top:calc(74px + var(--i) * 16px);display:block;background:var(--paper);padding:clamp(7px,.9vw,12px);border:1px solid rgba(79,7,12,.3);transform:rotate(calc((var(--i) - 2) * .22deg))}
+.dcard img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--maroon-ink)}
+.dcap{display:block;padding:10px 4px 4px}
+.dwho{display:block;font-family:var(--hand);font-size:clamp(16px,1.6vw,23px);line-height:1.1;color:var(--paper-ink);opacity:.8}
+.dtitle{display:block;font-family:var(--serif);font-size:clamp(18px,2vw,28px);line-height:1.12;color:var(--paper-ink);margin-top:2px}
+.dmeta{display:block;margin-top:8px;font-weight:600;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper-ink);opacity:.55}
+@media(max-width:700px){
+  .hero{padding-bottom:clamp(14px,4vw,26px)}
+  .deck{margin-top:clamp(12px,4vw,26px);padding-bottom:clamp(30px,6vw,60px)}
+  .deck-cards{gap:10px}
+  .dcard{top:calc(56px + var(--i) * 12px)}
+  .dtitle{font-size:clamp(17px,4.6vw,22px)}
+}
+.deck-cards{max-width:min(100%,1120px);gap:0}
+.dcard+.dcard{margin-top:clamp(-34px,-3.2vw,-14px)}
+@media(max-width:700px){.dcard+.dcard{margin-top:-12px}}
