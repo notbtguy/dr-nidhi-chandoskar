@@ -197,7 +197,7 @@
         t.value = u; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.top='-1000px';
         document.body.appendChild(t); t.select();
         var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
-        document.body.removeChild(t); if(ok) done();
+        document.body.removeChild(t); if(ok){ done(); } else { window.open(u, '_blank', 'noopener'); }
       }
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(u).then(done, legacy);
