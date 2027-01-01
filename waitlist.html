@@ -54,13 +54,13 @@
     <h2>one more step</h2>
     <p class="hand">the list isn&rsquo;t connected yet, so this form doesn&rsquo;t save on its own.</p>
     <p>Send your answers to <a class="ul" href="mailto:nbnbest@gmail.com">nbnbest@gmail.com</a> and you&rsquo;re on it.</p>
-    <p><a class="btn" id="sendmail" href="mailto:nbnbest@gmail.com">send it <svg class="ar" viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5.2C6 4.4 12 5.6 18.5 4.6" fill="none" stroke="#F5B000" stroke-width="1.6" stroke-linecap="round"/><path d="M18.6 1.4 24.6 4.9 18.2 8.2" fill="none" stroke="#F5B000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    <p><a class="btn" id="sendmail" href="mailto:nbnbest@gmail.com">send it ARROW</a></p>
   </div>
   <div id="doneReal" hidden>
-    <h2>you&rsquo;re in</h2>
-    <p class="hand">we&rsquo;ll message you when the space opens.</p>
+  <h2>you&rsquo;re in</h2>
+  <p class="hand">we&rsquo;ll message you when the space opens.</p>
   </div>
-  <p class="small" style="margin-top:26px"><a class="ul" href="index.html">back to the podcast</a></p>
+  <p><a class="ul" href="index.html">back to the podcast</a></p>
 </div>
 </main>
 <script>
@@ -76,8 +76,13 @@ var FORM_ENDPOINT = "";
               talk:f.talk.value.trim(), where:(f.querySelector('input[name=where]:checked')||{}).value||''};
     var finish=function(){ f.style.display='none'; done.style.display='block'; window.scrollTo(0,0); };
     if(!FORM_ENDPOINT){
-      var body='name: '+data.name+'\nemail: '+data.email+'\nyear: '+data.year+
-               '\ntalk about: '+data.talk+'\nwhere: '+data.where+'\n';
+      var body='name: '+data.name+'
+email: '+data.email+'
+year: '+data.year+
+               '
+talk about: '+data.talk+'
+where: '+data.where+'
+';
       var sm=document.getElementById('sendmail');
       if(sm) sm.href='mailto:nbnbest@gmail.com?subject='+encodeURIComponent('waitlist: '+data.name)+'&body='+encodeURIComponent(body);
       document.getElementById('doneMail').hidden=false;
