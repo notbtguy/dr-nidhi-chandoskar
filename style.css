@@ -147,7 +147,9 @@ figure{margin:0}
 .band:hover h2{background:linear-gradient(transparent 72%,rgba(245,176,0,.4) 72%,rgba(245,176,0,.4) 94%,transparent 94%)}
 .band-ar svg{width:46px;height:18px;display:block}
 /* guide */
-.guide{display:grid;grid-template-columns:1.15fr auto;gap:clamp(30px,6vw,70px);align-items:center}
+.guide{display:grid;grid-template-columns:1.15fr auto;gap:clamp(30px,6vw,70px);align-items:stretch}
+.guide>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+.guide .slotnote{margin-top:auto;padding-top:clamp(24px,4vw,40px)}
 @media(max-width:820px){.guide{grid-template-columns:1fr;justify-items:start}}
 /* ---- fixes ---- */
 .print img{height:auto}
@@ -217,3 +219,74 @@ figure{margin:0}
   .nav{gap:6px 12px}
   .nav a.lk{font-size:9.5px;letter-spacing:.1em}
 }
+/* ================= Nocturnists-format chrome ================= */
+.topbar{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:.75}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;justify-content:space-between;padding-top:16px}
+.tbmark{opacity:.6;letter-spacing:.14em}
+.tblinks{display:flex;flex-wrap:wrap;gap:8px 22px}
+.tb{opacity:.75}
+.tb:hover,.tb.on{opacity:1;background-image:linear-gradient(var(--yellow),var(--yellow));background-repeat:no-repeat;background-size:100% 3px;background-position:0 100%}
+.head .nav{padding-top:14px}
+.navlinks{display:flex;flex-wrap:wrap;gap:10px 26px}
+/* page head */
+.pagehead{padding-top:clamp(34px,5vw,64px)}
+.pagehead h1{font-size:clamp(40px,7.4vw,92px);margin-top:12px;max-width:18ch}
+.pagehead h1.tight{font-size:clamp(34px,6.2vw,72px);max-width:20ch}
+.lede{max-width:52ch;margin-top:22px;opacity:.86;font-size:clamp(16px,1.25vw,19px)}
+/* listen row */
+.listenrow{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;border-top:1px solid var(--rule);padding-top:clamp(24px,3vw,36px);margin-top:clamp(88px,7vw,100px)}
+.introrow{margin-top:clamp(22px,3vw,34px);border-top:0;padding-top:0}
+.listenlinks{margin:0;font-family:var(--serif);font-size:clamp(20px,2.2vw,28px)}
+.dim{opacity:.55}
+/* host note */
+.hostnote{border-top:1px solid var(--rule);margin-top:clamp(52px,6vw,80px);padding-top:clamp(28px,4vw,48px)}
+.greet{font-size:clamp(30px,4.4vw,54px);margin:12px 0 0}
+.hostcopy{max-width:46ch;margin-top:18px;font-size:clamp(16px,1.2vw,18px);opacity:.88}
+.sig{margin-top:16px;opacity:.8}
+/* branch list */
+.branches{border-top:1px solid var(--rule);margin-top:clamp(40px,6vw,80px);padding-top:clamp(28px,4vw,48px)}
+.branchlist{list-style:none;margin:0;padding:0}
+.branchlist a{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.bname{font-family:var(--serif);font-size:clamp(22px,2.6vw,34px)}
+.bcount{font-family:var(--hand);font-size:19px;opacity:.7;margin-left:auto;display:inline-flex;align-items:center;gap:10px}
+.branchlist a:hover .bname{background-image:linear-gradient(var(--yellow),var(--yellow));background-repeat:no-repeat;background-size:100% 4px;background-position:0 100%}
+/* guide promo */
+.guidepromo{border-top:1px solid var(--rule);margin-top:clamp(58px,7vw,88px);padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(20px,3vw,30px)}
+/* pre-footer band */
+.bandsec{border-top:1px solid var(--rule);margin-top:clamp(50px,7vw,96px);padding:clamp(36px,5vw,66px) 0}
+.bandgrid{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:end}
+.bandhead{font-size:clamp(26px,4.2vw,50px);margin-top:10px;max-width:18ch}
+.bandcopy{max-width:44ch;margin-top:14px;opacity:.82}
+/* footer */
+.foot{margin-top:0;padding-top:clamp(34px,4vw,54px)}
+.footgrid{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:clamp(26px,4vw,60px);align-items:start}
+.footbrand .mark{font-size:clamp(24px,3.4vw,38px)}
+.footline{opacity:.6;margin-top:10px;font-size:20px}
+.footcol h4{font-family:var(--text);font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.55;margin:0 0 12px}
+.footpages{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.footpages a:hover{background-image:linear-gradient(var(--yellow),var(--yellow));background-repeat:no-repeat;background-size:100% 3px;background-position:0 100%}
+.footlegal{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;border-top:1px solid var(--rule);margin-top:clamp(28px,4vw,44px);padding:18px 0 34px;font-size:12px;letter-spacing:.06em;opacity:.6}
+/* not okay */
+.helpline{margin:clamp(38px,6vw,70px) 0}
+.psychep{border-top:1px solid var(--rule-dark);padding-top:26px;max-width:640px}
+.biglink{font-family:var(--serif);font-size:clamp(20px,2.4vw,30px);line-height:1.2}
+/* about */
+.abouthero{padding-top:clamp(24px,3vw,40px);padding-bottom:clamp(56px,7vw,96px)}
+.contact{border-top:1px solid var(--rule);margin-top:clamp(86px,9vw,120px);padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(20px,3vw,30px)}
+.phoneline{margin-top:22px}
+/* episodes intro */
+.aboutpod{max-width:60ch;margin-top:clamp(24px,3vw,36px)}
+.aboutpod p{margin-bottom:.8em}
+.branchblock{margin-top:clamp(46px,6vw,84px)}
+/* paper-page variants */
+body.on-paper .topbar,body.on-paper .head .nav{border-color:var(--rule-dark)}
+body.on-paper .tb.on,body.on-paper .tb:hover{background-image:linear-gradient(var(--yellow),var(--yellow))}
+@media(max-width:820px){
+  .footgrid{grid-template-columns:1fr 1fr}
+  .footbrand{grid-column:1/-1}
+  .bandgrid{grid-template-columns:1fr;align-items:start}
+  .bcount{margin-left:0}
+}
+.head .nav{padding:14px var(--gut) 18px}
+@media(max-width:480px){.topbar{font-size:9px;letter-spacing:.08em}.topbar .wrap{gap:5px 12px}.topbar .tbmark{display:none}.tblinks{gap:6px 14px}}
+.bcount{white-space:nowrap}
