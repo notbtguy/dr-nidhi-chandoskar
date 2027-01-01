@@ -580,3 +580,6 @@ html.js [data-anim="settle"].in{opacity:1;letter-spacing:-.015em;filter:none}
   .deck-cards{gap:18px}
   .dico svg{width:16px;height:16px}
 }
+/* pass 7: tighter stack lip so the card underneath reads as an edge, not a sliced image */
+.dcard{top:calc(74px + var(--i) * 22px)}
+@media(max-width:700px){.dcard{top:calc(54px + var(--i) * 16px)}}

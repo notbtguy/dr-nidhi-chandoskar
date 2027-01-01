@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=f65f822a">
+<link rel="stylesheet" href="style.css?v=c3c3d432">
 </head>
 <body class=""><div class="topbar"><div class="wrap"><span class="tbmark">A podcast by Dr Nidhi Chandoskar</span><span class="tblinks"><a class="tb" href="waitlist.html">Join the waitlist</a><a class="tb" href="careers-guide.html">Get the free guide</a><a class="tb" href="not-okay.html">If you're not okay</a></span></div></div><header class="head"><div class="wrap nav"><a class="mark" href="index.html">Beyond MBBS</a><nav class="navlinks"><a class="lk" href="episodes.html">Episodes</a><a class="lk" href="branch-diaries.html">Branch diaries</a><a class="lk" href="about.html">About</a></nav></div></header><main>
 
@@ -192,9 +192,16 @@
       e.preventDefault(); e.stopPropagation();
       var u = b.getAttribute('data-url');
       function done(){ b.classList.add('done'); setTimeout(function(){ b.classList.remove('done'); }, 1800); }
+      function legacy(){
+        var t = document.createElement('textarea');
+        t.value = u; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.top='-1000px';
+        document.body.appendChild(t); t.select();
+        var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+        document.body.removeChild(t); if(ok) done();
+      }
       if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(u).then(done, function(){ window.open(u, '_blank', 'noopener'); });
-      } else { window.open(u, '_blank', 'noopener'); }
+        navigator.clipboard.writeText(u).then(done, legacy);
+      } else { legacy(); }
     });
   });
   [].slice.call(document.querySelectorAll('.branstrip')).forEach(function(st){
