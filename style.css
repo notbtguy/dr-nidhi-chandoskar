@@ -373,3 +373,8 @@ body{font-size:clamp(17px,1.42vw,22px);line-height:1.42}
   .form .field{grid-column:auto}
   .form>p{grid-column:1/-1}
 }
+@media(max-width:560px){
+  .ep{grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+  .ep-th{max-width:100%}
+  .ep h3{font-size:clamp(22px,6.4vw,30px)}
+}
