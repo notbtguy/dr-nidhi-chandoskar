@@ -184,3 +184,36 @@ figure{margin:0}
 .hero-copy{max-width:52ch}
 .ul{display:inline-block;background-size:100% 4px;background-position:0 calc(100% - 0px)}
 .ul:hover{background-size:100% 8px}
+.about .hero-copy{max-width:60ch}
+@media(max-width:480px){.btn{padding:13px 16px;font-size:11px;letter-spacing:.14em}}
+
+/* ---- episodes: archive list (Nocturnists-style: image, guest, title, meta, no boxes) ---- */
+.ep-intro{max-width:52ch;opacity:.8;margin:14px 0 clamp(22px,3vw,34px)}
+.ep-list{display:grid;gap:0;margin-top:clamp(8px,2vw,18px)}
+.ep{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(22px,3vw,36px) 0;border-bottom:1px solid var(--rule)}
+.ep:last-child{border-bottom:0}
+.ep-th{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--maroon-ink);filter:saturate(.94)}
+.ep-who{font-family:var(--hand);font-size:20px;opacity:.82;margin-bottom:4px}
+.ep h3{font-size:clamp(20px,2.5vw,33px);line-height:1.1;max-width:30ch}
+.ep-meta{margin-top:14px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.55;display:flex;align-items:center;gap:10px}
+.ep-meta svg{width:24px;height:9px}
+.ep:hover h3{background-image:linear-gradient(var(--yellow),var(--yellow));background-repeat:no-repeat;background-size:100% 4px;background-position:0 calc(100% - 0px)}
+@media(max-width:820px){
+  .ep{grid-template-columns:1fr;gap:14px;padding:22px 0}
+  .ep h3{max-width:none}
+}
+/* ---- deeper torn edges, sections interlock instead of stacking ---- */
+.paper{margin-top:-26px;margin-bottom:-26px;padding:clamp(40px,5vw,72px) 0;position:relative;z-index:1}
+.paper::before,.paper::after{height:34px}
+.paper::before{top:-33px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201400%2034%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C34%20L0%2C8%2019%2C3%2026%2C7%2033%2C20%2040%2C28%2045%2C6%2064%2C2%2069%2C1%2074%2C30%2083%2C7%2096%2C3%20120%2C12%20139%2C17%20158%2C6%20182%2C1%20193%2C3%20217%2C9%20223%2C4%20239%2C16%20244%2C8%20263%2C6%20279%2C26%20288%2C4%20301%2C21%20306%2C1%20313%2C9%20318%2C28%20337%2C16%20346%2C3%20353%2C6%20359%2C3%20364%2C12%20369%2C14%20375%2C18%20384%2C0%20397%2C6%20403%2C19%20412%2C21%20425%2C2%20444%2C2%20460%2C10%20471%2C3%20480%2C16%20489%2C6%20508%2C6%20513%2C16%20537%2C3%20553%2C15%20564%2C1%20571%2C16%20577%2C11%20582%2C22%20601%2C8%20608%2C16%20615%2C18%20634%2C8%20641%2C0%20660%2C4%20665%2C26%20671%2C4%20684%2C9%20690%2C5%20695%2C2%20708%2C7%20714%2C6%20719%2C0%20735%2C0%20741%2C26%20747%2C6%20760%2C7%20779%2C8%20785%2C8%20790%2C1%20809%2C27%20815%2C7%20826%2C5%20837%2C11%20861%2C13%20880%2C3%20893%2C4%20902%2C3%20911%2C5%20920%2C15%20933%2C0%20939%2C4%20946%2C23%20957%2C6%20973%2C7%20986%2C7%20999%2C16%201010%2C0%201021%2C4%201026%2C6%201045%2C12%201054%2C0%201060%2C8%201073%2C3%201082%2C4%201089%2C7%201113%2C2%201122%2C13%201146%2C8%201170%2C2%201186%2C3%201192%2C6%201199%2C3%201204%2C8%201217%2C3%201223%2C1%201232%2C14%201238%2C8%201251%2C8%201264%2C0%201283%2C6%201294%2C0%201303%2C1%201319%2C2%201343%2C2%201362%2C16%201386%2C7%20L1400%2C34%20Z%27%20fill%3D%27%23F3DFC8%27%2F%3E%3C%2Fsvg%3E")}
+.paper::after{bottom:-33px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201400%2034%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C34%20L0%2C5%2011%2C30%2024%2C0%2029%2C23%2038%2C1%2057%2C8%2073%2C3%2092%2C3%20108%2C8%20117%2C6%20128%2C11%20144%2C7%20168%2C12%20179%2C7%20195%2C1%20208%2C4%20215%2C1%20239%2C6%20255%2C2%20268%2C3%20279%2C28%20284%2C6%20308%2C10%20319%2C0%20324%2C4%20330%2C26%20354%2C0%20378%2C2%20385%2C5%20394%2C27%20403%2C8%20410%2C10%20415%2C6%20424%2C16%20433%2C3%20438%2C4%20451%2C14%20456%2C6%20467%2C2%20478%2C1%20494%2C22%20513%2C0%20526%2C2%20533%2C7%20549%2C1%20562%2C15%20567%2C3%20576%2C7%20583%2C8%20596%2C8%20615%2C24%20634%2C0%20640%2C3%20653%2C11%20660%2C1%20671%2C5%20676%2C11%20685%2C4%20696%2C5%20712%2C3%20718%2C1%20729%2C28%20735%2C3%20744%2C12%20757%2C5%20763%2C9%20776%2C6%20789%2C13%20800%2C1%20824%2C8%20831%2C7%20840%2C3%20856%2C3%20865%2C6%20889%2C0%20898%2C3%20917%2C5%20941%2C16%20950%2C11%20959%2C3%20968%2C7%20979%2C0%20985%2C6%20992%2C30%201005%2C4%201011%2C8%201017%2C4%201024%2C13%201031%2C2%201037%2C2%201042%2C22%201049%2C1%201073%2C6%201082%2C5%201091%2C27%201102%2C0%201108%2C4%201114%2C0%201125%2C8%201132%2C3%201145%2C3%201154%2C3%201165%2C3%201170%2C2%201183%2C9%201194%2C0%201203%2C7%201210%2C1%201223%2C3%201229%2C16%201240%2C22%201264%2C8%201288%2C22%201294%2C13%201301%2C0%201314%2C0%201319%2C3%201343%2C16%201350%2C16%201356%2C12%201365%2C17%201378%2C5%201387%2C5%201396%2C7%20L1400%2C34%20Z%27%20fill%3D%27%23F3DFC8%27%2F%3E%3C%2Fsvg%3E")}
+.paper::before,.paper::after{background-size:1400px 34px}
+.paper+.wrap,.paper+section{margin-top:0}
+.hero{padding-bottom:clamp(66px,8vw,104px)}
+.bands{margin-top:clamp(52px,6vw,84px)}
+.paper+.paper{margin-top:-26px}
+.paper{margin-top:0;margin-bottom:0}
+@media(max-width:480px){
+  .nav{gap:6px 12px}
+  .nav a.lk{font-size:9.5px;letter-spacing:.1em}
+}
