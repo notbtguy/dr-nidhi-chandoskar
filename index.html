@@ -171,14 +171,14 @@
     // failsafe: nothing may stay invisible, whatever the browser does
     setTimeout(function(){ els.forEach(function(e){ e.classList.add('in'); }); }, 4000);
   }
-  var pimgs = [].slice.call(document.querySelectorAll('[data-anim="parallax"] img'));
+  var pimgs = [].slice.call(document.querySelectorAll('[data-anim="parallax"]'));
   if(!reduce && pimgs.length){
     var ticking = false;
     function frame(){
-      pimgs.forEach(function(img){
-        var r = img.getBoundingClientRect();
+      pimgs.forEach(function(el){
+        var r = el.getBoundingClientRect();
         var off = (r.top + r.height/2 - window.innerHeight/2) / window.innerHeight;
-        img.style.transform = 'translate3d(0,' + (off*-28).toFixed(1) + 'px,0) scale(1.08)';
+        el.style.transform = 'translate3d(0,' + (off*-16).toFixed(1) + 'px,0)';
       });
       ticking = false;
     }
