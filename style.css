@@ -609,3 +609,8 @@ body.on-paper .aboutlist,.paper .aboutlist{border-color:var(--rule-dark)}
 }
 /* about hero: copy centred against the print so neither side leaves dead space */
 .abouthero .hero-foot{align-items:center}
+/* about: the subjects list fills the column on wide screens */
+@media(min-width:900px){
+  .aboutlist.two{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(34px,4vw,70px)}
+  .aboutlist.two li{max-width:none}
+}
