@@ -8,10 +8,21 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%234F070C'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23FBEFD7' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=79404a0c">
 </head>
-<body class="on-paper"><div class="topbar"><div class="wrap"><span class="tbmark">A podcast by Dr Nidhi Chandoskar</span><span class="tblinks"><a class="tb on" href="waitlist.html">Join the waitlist</a><a class="tb" href="careers-guide.html">Get the free guide</a><a class="tb" href="not-okay.html">If you're not okay</a></span></div></div><header class="head"><div class="wrap nav"><a class="mark" href="index.html">Beyond MBBS</a><nav class="navlinks"><a class="lk" href="episodes.html">Episodes</a><a class="lk" href="branch-diaries.html">Branch diaries</a><a class="lk" href="about.html">About</a></nav></div></header><main class="wrap">
+<body class="on-paper"><div class="topbar"><div class="wrap"><span class="tbmark">A podcast by Dr Nidhi Chandoskar</span><span class="tblinks"><a class="tb on" href="waitlist.html">Join the waitlist</a><a class="tb" href="careers-guide.html">Get the free guide</a><a class="tb" href="not-okay.html">If you're not okay</a></span></div></div><header class="head"><div class="wrap nav"><a class="mark" href="index.html">Beyond MBBS</a><nav class="navlinks"><a class="lk" href="episodes.html">Episodes</a><a class="lk" href="branch-diaries.html">Branch diaries</a><a class="lk" href="about.html">About</a></nav><button class="menubtn" type="button" id="menubtn" aria-expanded="false" aria-controls="menupanel" aria-label="Menu"><span class="mb-lines" aria-hidden="true"><i></i><i></i><i></i></span></button></div></header>
+<div class="menupanel" id="menupanel" hidden>
+  <div class="wrap menupanel-inner">
+    <button class="menuclose" type="button" aria-label="Close menu">close</button>
+    <a class="mlk" href="episodes.html">Episodes</a>
+    <a class="mlk" href="branch-diaries.html">Branch diaries</a>
+    <a class="mlk" href="about.html">About</a>
+    <a class="mlk" href="waitlist.html" aria-current="page">Join the waitlist</a>
+    <a class="mlk" href="careers-guide.html">Get the free guide</a>
+    <a class="mlk" href="not-okay.html">If you're not okay</a>
+  </div>
+</div><main class="wrap">
 <div class="pagehead">
   <span class="kicker">waitlist</span>
   <h1 class="tight">a place to say what you can&rsquo;t say in college</h1>
@@ -27,6 +38,10 @@
     <label for="email">email</label>
     <input id="email" name="email" type="email" autocomplete="email" required>
   </div>
+  <div class="hpfield" aria-hidden="true">
+    <label for="hp">leave this empty</label>
+    <input id="hp" name="hp" type="text" tabindex="-1" autocomplete="off">
+  </div>
   <div class="field">
     <label for="year">year, or what you do</label>
     <input id="year" name="year" type="text" placeholder="2nd year MBBS, intern, resident...">
@@ -38,7 +53,7 @@
   <div class="field">
     <label id="where-label">where should we make it</label>
     <div class="opts" role="radiogroup" aria-labelledby="where-label">
-      <label><input type="radio" name="where" value="WhatsApp" checked><span class="dot"></span>whatsapp</label>
+      <label><input type="radio" name="where" value="WhatsApp"><span class="dot"></span>whatsapp</label>
       <label><input type="radio" name="where" value="Telegram"><span class="dot"></span>telegram</label>
       <label><input type="radio" name="where" value="Discord"><span class="dot"></span>discord</label>
       <label><input type="radio" name="where" value="Reddit"><span class="dot"></span>reddit</label>
@@ -50,50 +65,52 @@
 </form>
 
 <div class="done" id="done">
-  <div id="doneMail">
-    <h2>one more step</h2>
-    <p class="hand">the list isn&rsquo;t connected yet, so this form doesn&rsquo;t save on its own.</p>
-    <p>Send your answers to <a class="ul" href="mailto:nbnbest@gmail.com">nbnbest@gmail.com</a> and you&rsquo;re on it.</p>
-    <p><a class="btn" id="sendmail" href="mailto:nbnbest@gmail.com">send it ARROW</a></p>
-  </div>
-  <div id="doneReal" hidden>
   <h2>you&rsquo;re in</h2>
   <p class="hand">we&rsquo;ll message you when the space opens.</p>
-  </div>
   <p><a class="ul" href="index.html">back to the podcast</a></p>
 </div>
 </main>
 <script>
-var FORM_ENDPOINT = "";
+/* saves into a private google sheet through a google apps script web app */
+var WAITLIST_ENDPOINT = "https://script.google.com/macros/s/AKfycbz8UNSdxLCAfMG-H4KQt2CrsENM6D2Owju3wLyOdMSXyM3IKrrVOlpX0gnzKAYb6K6w/exec";
 (function(){
-  var f=document.getElementById('waitlist'), done=document.getElementById('done'), err=document.getElementById('err');
+  var f=document.getElementById('waitlist');
+  if(!f) return;
+  var done=document.getElementById('done'), err=document.getElementById('err');
+  var iName=document.getElementById('name'), iMail=document.getElementById('email'),
+      iYear=document.getElementById('year'), iTalk=document.getElementById('talk'),
+      iHp=document.getElementById('hp'), LOADED=Date.now();
+  var btn=f.querySelector('button[type=submit]'), label=btn.innerHTML, busy=false;
   f.addEventListener('submit', function(ev){
     ev.preventDefault();
-    var name=f.name.value.trim(), email=f.email.value.trim();
-    if(!name || !email || email.indexOf('@')<0){ err.hidden=false; return; }
+    if(busy) return;
+    var name=iName.value.trim(), email=iMail.value.trim();
+    if(!name || !email || email.indexOf('@')<1){ err.textContent='add your name and email first.'; err.hidden=false; return; }
     err.hidden=true;
-    var data={name:name, email:email, year:f.year.value.trim(),
-              talk:f.talk.value.trim(), where:(f.querySelector('input[name=where]:checked')||{}).value||''};
-    var finish=function(){ f.style.display='none'; done.style.display='block'; window.scrollTo(0,0); };
-    if(!FORM_ENDPOINT){
-      var body='name: '+data.name+'
-email: '+data.email+'
-year: '+data.year+
-               '
-talk about: '+data.talk+'
-where: '+data.where+'
-';
-      var sm=document.getElementById('sendmail');
-      if(sm) sm.href='mailto:nbnbest@gmail.com?subject='+encodeURIComponent('waitlist: '+data.name)+'&body='+encodeURIComponent(body);
-      document.getElementById('doneMail').hidden=false;
-      document.getElementById('doneReal').hidden=true;
-      finish(); return;
+    var data={name:name, email:email, year:iYear.value.trim(), talk:iTalk.value.trim(),
+              where:(f.querySelector('input[name=where]:checked')||{}).value||'', src:location.pathname,
+              hp:iHp.value, t:String(Date.now()-LOADED)};
+    var settled=false, tag=null;
+    busy=true; btn.disabled=true; btn.innerHTML='saving';
+    function ok(){
+      if(settled) return; settled=true;
+      f.style.display='none'; done.style.display='block'; window.scrollTo(0,0);
     }
-    document.getElementById('doneMail').hidden=true;
-    document.getElementById('doneReal').hidden=false;
-    fetch(FORM_ENDPOINT, {method:'POST', mode:'no-cors',
-      headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)})
-      .then(finish, finish);
+    function fail(){
+      if(settled) return; settled=true; busy=false;
+      btn.disabled=false; btn.innerHTML=label;
+      if(tag && tag.parentNode) tag.parentNode.removeChild(tag);
+      err.textContent="that didn't save. check your connection and try again.";
+      err.hidden=false;
+    }
+    var cb='mbwait'+Math.floor(Math.random()*1e9);
+    window[cb]=function(res){ if(res && res.ok){ ok(); } else { fail(); } };
+    var q='?callback='+cb+'&'+Object.keys(data).map(function(k){ return k+'='+encodeURIComponent(data[k]); }).join('&');
+    tag=document.createElement('script');
+    tag.src=WAITLIST_ENDPOINT+q;
+    tag.onerror=fail;
+    document.body.appendChild(tag);
+    setTimeout(fail, 12000);
   });
 })();
 </script>
@@ -121,4 +138,5 @@ where: '+data.where+'
     <div class="footlegal"><span>&copy; 2027 Beyond MBBS</span><span class="hand">a bt production</span></div>
   </div>
 </footer>
+<script src="nav.js" defer></script>
 </body></html>

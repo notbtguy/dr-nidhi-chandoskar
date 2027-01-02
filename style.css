@@ -13,7 +13,7 @@
   --max:1160px;
   --serif:"Gloock",Georgia,"Times New Roman",serif;
   --text:"Source Serif 4",Georgia,serif;
-  --hand:"Caveat","Segoe Script",cursive;
+  --hand:"Source Serif 4",Georgia,serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -614,3 +614,38 @@ body.on-paper .aboutlist,.paper .aboutlist{border-color:var(--rule-dark)}
   .aboutlist.two{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(34px,4vw,70px)}
   .aboutlist.two li{max-width:none}
 }
+
+/* ================= review pass: serif italic replaces the handwritten face ================= */
+.hand,.print figcaption,.row .who,.card .who,.field .opt,.cover .b,.foot .note,.quote p.slot,.slot-line,.ep-who,.bcount,.dwho,.colophon .sig,.empty,.aboutpull{font-style:italic}
+/* mobile menu */
+.menubtn{display:none;background:none;border:0;color:inherit;padding:8px 2px 8px 12px;margin:0;cursor:pointer;align-self:center}
+.mb-lines{display:block;width:26px;height:13px;position:relative}
+.mb-lines i{position:absolute;left:0;right:0;height:1.8px;background:currentColor;display:block}
+.mb-lines i:nth-child(1){top:0}
+.mb-lines i:nth-child(2){top:5.6px}
+.mb-lines i:nth-child(3){bottom:0}
+.menupanel{position:fixed;inset:0;z-index:60;background:var(--maroon);color:var(--cream);overflow:auto;padding:clamp(16px,5vw,28px) 0 40px}
+.menupanel[hidden]{display:none}
+.menupanel-inner{display:flex;flex-direction:column}
+.menuclose{align-self:flex-end;background:none;border:0;color:inherit;font-family:var(--text);font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.65;padding:8px 0 22px;cursor:pointer}
+.menupanel .mlk{font-family:var(--serif);font-size:clamp(27px,7.6vw,38px);line-height:1.15;padding:14px 0;border-bottom:1px solid rgba(251,239,215,.16)}
+.menupanel .mlk:last-child{border-bottom:0}
+.menupanel .mlk[aria-current="page"]{color:var(--yellow)}
+html.menuopen,html.menuopen body{overflow:hidden}
+@media(max-width:700px){
+  .topbar{display:none}
+  .navlinks{display:none}
+  .menubtn{display:block}
+  .head .nav,.nav{flex-wrap:nowrap;align-items:center;gap:0}
+  .nav .mark{width:auto;margin-right:auto}
+  /* first screen: copy and the watch button first, then a bigger portrait */
+  .hero .print{order:2;width:min(86vw,430px)}
+  .hero-foot{gap:clamp(16px,4vw,26px)}
+  .seg-hero .sub{font-size:clamp(18px,4.6vw,21px);line-height:1.35}
+}
+/* not-okay: immediate danger line */
+.safetyline{font-weight:600;font-size:clamp(17px,1.5vw,21px);margin:clamp(10px,1.4vw,16px) 0 0;max-width:40ch}
+/* free guide: direct pdf */
+.guidenote{margin-top:16px;font-size:15px;opacity:.72;max-width:44ch}
+
+.hpfield{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
