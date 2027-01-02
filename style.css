@@ -607,3 +607,5 @@ body.on-paper .aboutlist,.paper .aboutlist{border-color:var(--rule-dark)}
   .guestlist{gap:7px 12px}
   .branchlist{gap:8px 0}
 }
+/* about hero: copy centred against the print so neither side leaves dead space */
+.abouthero .hero-foot{align-items:center}
